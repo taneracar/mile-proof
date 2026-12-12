@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.env
+.env.local
+test-results
+playwright-report
+mobile/ios
+mobile/android
+mobile/.expo
+*.tsbuildinfo
+.DS_Store
+.vercel
