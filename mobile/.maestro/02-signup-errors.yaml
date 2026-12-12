@@ -1,0 +1,33 @@
+# The server's field errors show under the right field.
+appId: dev.taneracar.mileproof
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: apply
+- tapOn:
+    id: signup-fullName
+- inputText: "Old Car"
+- tapOn:
+    id: signup-email
+- inputRandomEmail
+- tapOn:
+    id: signup-phone
+- inputText: "3105550124"
+- tapOn:
+    id: signup-vehicleMake
+- inputText: "Ford"
+- tapOn:
+    id: signup-vehicleModel
+- inputText: "Focus"
+- tapOn:
+    id: signup-vehicleYear
+- inputText: "2005"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: signup-submit
+- tapOn:
+    id: signup-submit
+- assertVisible: "Some fields need fixing"
+- assertVisible: "Vehicles from .* or newer"

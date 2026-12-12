@@ -1,0 +1,38 @@
+# Runs after 01-signup.yaml in the same `maestro test .maestro` run: the ops script
+# makes that applicant active, then the driver pairs the device and walks the
+# location permission screens, answering the iOS prompts.
+appId: dev.taneracar.mileproof
+env:
+  API_URL: http://localhost:4317
+  DEVICE_ID: dev-18
+---
+- runScript: scripts/activate-driver.js
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: go-drive
+    timeout: 15000 # the status screen polls every 10 s
+- tapOn:
+    id: go-drive
+- tapOn:
+    id: shift-toggle
+- tapOn:
+    id: pair-code
+- inputText: "demo-secret-${DEVICE_ID}"
+- hideKeyboard
+- tapOn:
+    id: pair-submit
+- tapOn:
+    id: shift-toggle
+- assertVisible:
+    id: location-title
+    text: "Count your miles"
+- tapOn:
+    id: allow-location
+- tapOn: ".*While Using.*" # the iOS prompt: run the simulator in English
+- assertVisible: "Keep counting in the background"
+- tapOn:
+    id: skip-background
+- tapOn:
+    id: shift-toggle
+- assertVisible: "End shift"

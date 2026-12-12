@@ -1,0 +1,16 @@
+{
+  "name": "mile-proof",
+  "private": true,
+  "description": "Vehicle out-of-home ad campaigns you can prove: device pings to verified miles and impressions, brand dashboards, driver onboarding and case studies",
+  "workspaces": ["packages/core", "api", "web"],
+  "scripts": {
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build -w web"
+  },
+  "engines": { "node": ">=22.18" },
+  "author": "Taner Acar",
+  "license": "MIT"
+}

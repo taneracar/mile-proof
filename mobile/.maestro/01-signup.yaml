@@ -1,0 +1,35 @@
+# Applies as a new driver against the local API (npm run dev:api), then checks the status screen.
+appId: dev.taneracar.mileproof
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: apply
+- tapOn:
+    id: signup-fullName
+- inputText: "Maestro Tester"
+- tapOn:
+    id: signup-email
+- inputRandomEmail
+- tapOn:
+    id: signup-phone
+- inputText: "3105550123"
+- tapOn: "Austin"
+- tapOn:
+    id: signup-vehicleMake
+- inputText: "Toyota"
+- tapOn:
+    id: signup-vehicleModel
+- inputText: "Prius"
+- tapOn:
+    id: signup-vehicleYear
+- inputText: "2021"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: signup-submit
+- tapOn:
+    id: signup-submit
+- assertVisible:
+    id: status-title
+    text: "Application received"

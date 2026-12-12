@@ -1,0 +1,10 @@
+flows:
+  - "*.yaml"
+excludeFlows:
+  - config.yaml
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01-signup
+    - 02-signup-errors
+    - 03-location-permission
